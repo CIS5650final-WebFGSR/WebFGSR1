@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/
+*.py[cod]
+
+# Local captures, benchmarks, and generated media
+/results/
+
+# Optional ORCA scenes installed locally from a separate archive
+public/assets/suntemple/
+public/assets/bistro/
+public/assets/bistro-interior/
+webfgsr-scenes.tar.gz
+
+# Unprocessed asset conversion output
+public/assets/_raw/
