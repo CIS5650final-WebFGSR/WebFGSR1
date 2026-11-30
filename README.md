@@ -7,11 +7,13 @@ Actual cadence depends on the browser and GPU.
 
 CIS 5650 GPU Programming and Architecture, Fall 2026: Hangyu Zhang, Weike Qian, Yikai Li.
 
+[Live demo](https://cis5650final-webfgsr.github.io/WebFGSR1/)
+
 ## Run locally
 
 Use Node.js 22.12 or newer and desktop Chrome or Edge with a WebGPU adapter that supports
 `float32-filterable`. GPU benchmarks and per-pass timing also require `timestamp-query`.
-The Sponza scene and its textures are bundled.
+Sponza, Sun Temple, Bistro exterior, and Bistro interior are bundled in `public/assets/`.
 
 ```sh
 npm ci --ignore-scripts
@@ -39,13 +41,7 @@ relative asset URLs so it works under the repository path and can be hosted unde
   installed scene. Add a scene ID, such as `sponza`, to select a single scene.
 - For video export, install the optional FFmpeg binary with `npm rebuild ffmpeg-static`, then see
   `npm run media -- --help`.
-- The scene registry also supports Sun Temple, Bistro exterior, and Bistro interior. To enable
-  them, use [the ORCA conversion tool](tools/scenes/convert_orca.py) or obtain the converted
-  scene archive separately. Place each `scene.glb`, `scene-info.json`, and its accompanying assets
-  under the corresponding `public/assets/suntemple`, `public/assets/bistro`, or
-  `public/assets/bistro-interior` directory before starting Vite or rebuilding. The scene menu
-  shows scenes with assets available when Vite starts. From a checkout whose own Release has `scenes-v1`,
-  `npm run scenes:fetch` installs the archive.
+- See [the ORCA conversion tool](tools/scenes/convert_orca.py) to rebuild the bundled ORCA scenes.
 
 Common URL options include `?out=1920x1080` for output size, `?scale=2` for the per-axis render
 ratio, `?lights=1024` for clustered lighting stress tests, and `?mover=0` to hide the test object.
